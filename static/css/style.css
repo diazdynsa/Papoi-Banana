@@ -1,0 +1,198 @@
+/* static/css/style.css */
+@font-face {
+    font-family: 'Pump';
+    src: url('../fonts/Pump.ttf') format('truetype');
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Lilita+One&display=swap');
+
+body {
+    font-family: 'Pump', sans-serif;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    background-color: #ffffff;
+    /* Web Putih sesuai permintaan */
+    letter-spacing: 0.5px;
+    /* Memberi sedikit rongga agar font tebal tetap bisa dibaca */
+}
+
+/* Navbar Customization */
+.custom-navbar {
+    background-color: #2b619e;
+    /* Biru Denim khas pakaian Minion */
+    padding-top: 10px;
+    padding-bottom: 10px;
+}
+
+.navbar-logo {
+    height: 65px;
+    /* Diperbesar agar logo jelas */
+    object-fit: contain;
+    margin-right: 15px;
+}
+
+.custom-navbar .navbar-toggler-icon {
+    filter: invert(1);
+}
+
+.custom-navbar .nav-link {
+    color: rgba(255, 255, 255, 0.85) !important;
+    font-weight: 600;
+}
+
+.custom-navbar .nav-link:hover,
+.custom-navbar .nav-link.active {
+    color: #ffde00 !important;
+    /* Efek hover warna kuning */
+}
+
+/* Cards & Containers */
+.predictor-card {
+    background-color: #ffde00;
+    /* Tab Klasifikasi berwarna kuning */
+    border-top: 6px solid #2b619e !important;
+    /* Aksen biru di card */
+    border-radius: 15px;
+}
+
+/* Stuart Peeking Image */
+.stuart-peeking {
+    position: absolute;
+    top: -156px;
+    /* Disesuaikan dengan ukuran baru agar tangannya pas di garis biru */
+    left: 50%;
+    transform: translateX(-50%);
+    width: 250px;
+    /* Dikecilkan sedikit agar seirama dengan tab klasifikasi yang juga dikecilkan */
+    z-index: 3;
+    /* Taruh di depan card (z-index: 3) */
+
+    /* CSS TRICK: mix-blend-mode akan membuat background putih otomatis hilang! 
+       Sehingga stuart akan langsung menyatu/memegang tab kuningnya */
+    mix-blend-mode: multiply;
+}
+
+@media (max-width: 991px) {
+    .stuart-peeking {
+        top: -115px;
+        width: 200px;
+    }
+}
+
+/* Upload Area */
+.upload-area {
+    border: 2px dashed #95a5a6;
+    border-radius: 12px;
+    padding: 40px 20px;
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+}
+
+.upload-area:hover {
+    background-color: #eaf2f8 !important;
+    border-color: #2b619e;
+}
+
+.upload-label {
+    font-weight: 700;
+}
+
+/* Image Preview */
+.preview-container {
+    display: none;
+    border: 1px solid #eeeeee;
+    padding: 10px;
+    border-radius: 12px;
+}
+
+.preview-img {
+    max-width: 100%;
+    max-height: 250px;
+    /* Dikecilkan sedikit agar muat dengan proporsional */
+    border-radius: 8px;
+    object-fit: contain;
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+
+.preview-img:hover {
+    opacity: 0.85;
+}
+
+/* Buttons */
+.btn-predict {
+    background-color: #2b619e;
+    color: white;
+    font-weight: 700;
+    font-size: 1.1rem;
+    padding: 14px;
+    border-radius: 8px;
+    border: none;
+    transition: all 0.2s;
+}
+
+.btn-predict:hover {
+    background-color: #1f4775;
+    color: #ffde00;
+    /* Teks jadi kuning pisang saat di-hover */
+}
+
+.btn-predict:disabled {
+    background-color: #95a5a6;
+    color: #ecf0f1;
+    cursor: not-allowed;
+}
+
+/* Result Box */
+.result-box {
+    display: none;
+    padding: 15px;
+    border-radius: 8px;
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+.result-success {
+    border: 2px solid #27ae60;
+    color: #27ae60;
+}
+
+.result-error {
+    border: 2px solid #e74c3c;
+    color: #e74c3c;
+}
+
+/* Mascot Image Besar (Bob pegang pisang) */
+.mascot-img-large {
+    max-width: 100%;
+    max-height: 550px;
+    /* Ukuran pas agar proporsional di bawah teks */
+    height: 510px;
+    /* Menggunakan drop-shadow agar bayangannya mengikuti siluet minion (bukan kotak) */
+    filter: drop-shadow(0px 15px 25px rgba(0, 0, 0, 0.25));
+    animation: float-large 4s ease-in-out infinite;
+}
+
+@keyframes float-large {
+    0% {
+        transform: translateY(0px) rotate(0deg);
+    }
+
+    50% {
+        transform: translateY(-15px) rotate(2deg);
+    }
+
+    100% {
+        transform: translateY(0px) rotate(0deg);
+    }
+}
+
+/* Typography Helpers */
+.text-dark {
+    color: #2d2d2d !important;
+}
+
+.text-primary {
+    color: #2b619e !important;
+}

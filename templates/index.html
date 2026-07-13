@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Papoi Banana</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link href="{{ url_for('static', filename='css/style.css') }}" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark custom-navbar shadow-sm py-2">
+        <div class="container">
+            <a class="navbar-brand fw-bold d-flex align-items-center" href="#">
+                <!-- Logo Minions -->
+                <img src="{{ url_for('static', filename='img/logo.png') }}" alt="Minions Logo" class="navbar-logo">
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#"><i class="fas fa-home me-1"></i> Bello! (Beranda)</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#"><i class="fas fa-info-circle me-1"></i> Tulaliloo Ti Amo!
+                            (Tentang)</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container mt-5 mb-5 flex-grow-1">
+
+        <div class="row align-items-start justify-content-center">
+
+            <!-- Kolom Kiri: Teks & Mascot Minion Bob -->
+            <div
+                class="col-lg-6 mb-5 mb-lg-0 text-center text-lg-start d-flex flex-column align-items-center align-items-lg-center">
+
+                <!-- Teks dipindah ke atas Bob -->
+                <div class="mb-2 text-center">
+                    <h1 class="display-4 fw-bold text-dark mb-3">Belloo!</h1>
+                    <p class="lead text-dark fw-medium fs-5">Bantu Stuart ngecek apakah pisang ini mentah, matang, atau
+                        sudah terlalu matang!</p>
+                </div>
+
+                <!-- Gambar Maskot Minion PNG Tanpa Background (Bob pegang pisang) -->
+                <img src="{{ url_for('static', filename='img/minion.png') }}" alt="Bob Minion"
+                    class="img-fluid mascot-img-large mt-3">
+            </div>
+
+            <!-- Kolom Kanan: Tools Prediksi -->
+            <div class="col-lg-6 position-relative mt-5 pt-4">
+
+                <!-- Wrapper untuk membatasi ukuran card agar lebih proper -->
+                <div class="mx-auto position-relative" style="max-width: 480px;">
+
+                    <!-- Gambar Stuart Pegang Card -->
+                    <img src="{{ url_for('static', filename='img/stuart.png') }}" alt="Stuart Peeking"
+                        class="stuart-peeking">
+
+                    <div class="predictor-card card border-0 shadow-lg position-relative" style="z-index: 2;">
+                        <div class="card-body p-4 p-md-5">
+
+                            <!-- Instruksi Singkat di Dalam Card -->
+                            <div class="alert border-0 text-dark mb-4 rounded-3" style="background-color: #fffaf0;">
+                                <i class="fas fa-lightbulb text-warning me-2"></i> <strong>Cara pakai, papoi:</strong>
+                                Unggah foto pisang yang jelas, klik tombol prediksi, dan tunggu hasilnya!
+                            </div>
+
+                            <h4 class="card-title text-center fw-bold mb-4 text-primary"
+                                style="color: #2b619e !important;">Cek Pisang Di Sini</h4>
+
+                            <!-- Area Upload Gambar Custom -->
+                            <div class="upload-area text-center bg-white" id="uploadArea">
+                                <i class="fas fa-cloud-upload-alt fa-3x mb-3" style="color: #2b619e;"></i>
+                                <h5 class="upload-label m-0" style="color: #2b619e;">Seret & Lepas Gambar<br>atau Klik
+                                    di Sini</h5>
+                                <p class="text-muted small mt-2">Mendukung format JPG, PNG, JPEG</p>
+                                <input type="file" id="fileInput" class="form-control-file d-none" accept="image/*">
+                            </div>
+
+                            <!-- Area Preview Gambar -->
+                            <div class="preview-container text-center bg-white" id="previewContainer">
+                                <img id="previewImg" class="preview-img mb-2" src="#" alt="Preview Gambar"
+                                    title="Klik untuk mengganti gambar">
+                                <p class="text-muted small mb-0"><i class="fas fa-sync-alt me-1"></i> Klik gambar untuk
+                                    mengganti</p>
+                            </div>
+
+                            <button class="btn btn-predict mt-4 w-100 shadow-sm" id="predictBtn" disabled>
+                                <i class="fas fa-magic me-2"></i> Papoi
+                            </button>
+
+                            <!-- Area Hasil Prediksi -->
+                            <div id="resultBox" class="result-box mt-4 text-center bg-white"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white text-center py-3 mt-auto w-100">
+        <div class="container">
+            <p class="mb-0 small">&copy; 2026 Papoi Banana Scanner - Edisi Minion.</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+
+</html>

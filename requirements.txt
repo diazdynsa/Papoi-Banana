@@ -1,0 +1,5 @@
+tensorflow-cpu
+flask
+numpy
+pillow
+gunicorn
